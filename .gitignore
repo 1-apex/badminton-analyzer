@@ -1,0 +1,52 @@
+# Footage, outputs and anything derived from the owner's videos
+data/
+
+# Video, in any case. ".ts" is TypeScript here; video of that type only lives in data/
+*.[mM][pP]4
+*.[mM][oO][vV]
+*.[mM][kK][vV]
+*.[aA][vV][iI]
+*.[wW][eE][bB][mM]
+*.[mM]4[vV]
+*.[mM][tT][sS]
+*.[mM]2[tT][sS]
+*.3[gG][pP]
+
+# Screenshots of footage dropped at the root or beside the docs (web/ assets are not affected)
+/*.[pP][nN][gG]
+/*.[jJ][pP][gG]
+/*.[jJ][pP][eE][gG]
+/*.[wW][eE][bB][pP]
+/*.[bB][mM][pP]
+/*.[hH][eE][iI][cC]
+/docs/**/*.[pP][nN][gG]
+/docs/**/*.[jJ][pP][gG]
+/docs/**/*.[jJ][pP][eE][gG]
+/docs/**/*.[wW][eE][bB][pP]
+/docs/**/*.[bB][mM][pP]
+/docs/**/*.[hH][eE][iI][cC]
+
+# Tracks
+*.parquet
+
+# Model weights
+*.onnx
+*.xml
+*.bin
+*.pt
+*.pth
+
+# Environments and builds
+.venv/
+node_modules/
+web/dist/
+
+# Caches
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+*.egg-info/
+
+# Local agent settings
+.claude/settings.local.json

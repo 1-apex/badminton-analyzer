@@ -1,0 +1,55 @@
+[project]
+name = "badminton"
+version = "0.1.0"
+description = "Local badminton singles movement analyzer"
+requires-python = ">=3.11,<3.12"
+dependencies = [
+    "rtmlib",
+    "onnxruntime",
+    "openvino",
+    "av",
+    "numpy",
+    "pydantic>=2",
+    "pyarrow",
+    "fastapi",
+    "uvicorn[standard]",
+]
+
+[project.scripts]
+badminton = "api.main:main"
+
+[dependency-groups]
+dev = ["pytest", "ruff", "httpx"]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+# Every package lives directly under src/. Putting src/ on the path (not listing
+# packages) keeps the install working while api/ and analyze/ are still being written.
+[tool.hatch.build.targets.wheel]
+only-include = ["src"]
+sources = ["src"]
+
+[tool.hatch.build]
+dev-mode-dirs = ["src"]
+
+# rtmlib asks for both opencv-python and opencv-contrib-python, which install into
+# the same cv2 folder and overwrite each other. Keep only the contrib build (a superset).
+[tool.uv]
+override-dependencies = ["opencv-python; sys_platform == 'never'"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = ["slow: runs real pose models on the demo video"]
+
+[tool.ruff]
+target-version = "py311"
+line-length = 100
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
+
+[tool.ruff.lint.per-file-ignores]
+"src/api/**" = ["B008"]
